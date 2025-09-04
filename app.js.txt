@@ -1,0 +1,111 @@
+async function loadContent(){
+  const res = await fetch('content.json?_=' + Date.now());
+  const data = await res.json();
+
+  // Branding
+  document.getElementById('brandLogo').src = data.brand.logo || '';
+  document.getElementById('brandNameFa').textContent = data.brand.nameFa;
+  document.getElementById('brandNameEn').textContent = data.brand.nameEn;
+
+  // Hero
+  document.getElementById('heroTitle').textContent = data.hero.title;
+  document.getElementById('heroSubtitle').textContent = data.hero.subtitle;
+  const heroImg = document.getElementById('heroImage');
+  if (data.hero.image) { heroImg.src = data.hero.image; heroImg.style.display='block'; } else { heroImg.style.display='none'; }
+
+  // CTAs
+  const payBtn = document.getElementById('ctaPay');
+  if (data.payment && data.payment.zarinpalLink){
+    payBtn.href = data.payment.zarinpalLink;
+    payBtn.style.display='inline-block';
+  } else {
+    payBtn.style.display='none';
+  }
+
+  // Services
+  const servicesList = document.getElementById('servicesList');
+  servicesList.innerHTML = '';
+  data.services.forEach(s=>{
+    const el = document.createElement('div');
+    el.className='card';
+    el.innerHTML = `
+      <h4>${s.title}</h4>
+      <p>${s.desc || ''}</p>
+      ${s.price ? `<div class="price">${s.price} تومان</div>` : ''}
+    `;
+    servicesList.appendChild(el);
+  });
+
+  // Courses
+  const coursesList = document.getElementById('coursesList');
+  coursesList.innerHTML = '';
+  data.courses.forEach(c=>{
+    const el = document.createElement('div');
+    el.className='card';
+    el.innerHTML = `
+      <h4>${c.title}</h4>
+      <p>${c.desc || ''}</p>
+      ${c.price ? `<div class="price">${c.price} تومان</div>` : ''}
+    `;
+    coursesList.appendChild(el);
+  });
+
+  // Gallery
+  const gallery = document.getElementById('galleryGrid');
+  gallery.innerHTML = '';
+  data.gallery.forEach(g=>{
+    const isVideo = g.type === 'video';
+    const el = document.createElement(isVideo ? 'video' : 'img');
+    if (isVideo){
+      el.src = g.src; el.controls = true;
+    } else {
+      el.src = g.src; el.loading = 'lazy';
+    }
+    gallery.appendChild(el);
+  });
+
+  // Contact info
+  document.getElementById('address').textContent = data.contact.address || '';
+  const phone = document.getElementById('phone');
+  phone.textContent = data.contact.phone || '';
+  phone.href = data.contact.phone ? `tel:${data.contact.phone}` : '#';
+  const ig = document.getElementById('instagram');
+  ig.textContent = data.contact.instagram?.label || '';
+  ig.href = data.contact.instagram?.url || '#';
+
+  // Footer
+  document.getElementById('footerText').textContent = data.footer || '';
+}
+loadContent();
+
+// Form handling (Formspree-like)
+document.getElementById('contactForm').addEventListener('submit', async (e)=>{
+  e.preventDefault();
+  const status = document.getElementById('formStatus');
+  status.textContent = 'در حال ارسال...';
+  const fd = new FormData(e.target);
+
+  // Replace with your endpoint in content.json
+  const endpoint = (await (await fetch('content.json?_=' + Date.now())).json()).form?.endpoint;
+
+  if(!endpoint){
+    status.textContent = 'مسیر ارسال فرم هنوز تنظیم نشده.';
+    status.style.color = 'crimson';
+    return;
+  }
+
+  try{
+    const resp = await fetch(endpoint, { method:'POST', body: fd });
+    if(resp.ok){
+      status.textContent = 'اطلاعات با موفقیت ارسال شد. با شما تماس می‌گیریم.';
+      status.style.color = 'green';
+      e.target.reset();
+    }else{
+      status.textContent = 'ارسال ناموفق بود. بعداً دوباره تلاش کنید.';
+      status.style.color = 'crimson';
+    }
+  }catch(err){
+    status.textContent = 'خطا در اتصال. لطفاً بعداً تلاش کنید.';
+    status.style.color = 'crimson';
+  }
+});
