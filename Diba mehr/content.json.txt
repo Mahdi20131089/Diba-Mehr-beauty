@@ -1,0 +1,37 @@
+{
+  "brand": {
+    "nameFa": "آموزشگاه و آرایشگاه زیبایی دیبا مهر",
+    "nameEn": "Diba Mehr Beauty",
+    "logo": "https://via.placeholder.com/128x128.png?text=Diba+Mehr"
+  },
+  "hero": {
+    "title": "زیبایی را حرفه‌ای تجربه کن",
+    "subtitle": "خدمات تخصصی زیبایی و دوره‌های آموزشی با مربیان مجرب",
+    "image": "https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?q=80&w=1200"
+  },
+  "payment": {
+    "zarinpalLink": "" 
+  },
+  "services": [
+    { "title": "میکاپ عروس", "desc": "سبک طبیعی تا گلام با ماندگاری بالا", "price": "—" },
+    { "title": "کراتین و احیا", "desc": "صاف و درخشان با مواد باکیفیت", "price": "—" },
+    { "title": "کاشت و دیزاین ناخن", "desc": "فرمر حرفه‌ای و ژل پولیش", "price": "—" }
+  ],
+  "courses": [
+    { "title": "دوره میکاپ حرفه‌ای", "desc": "از پایه تا تخصصی با ارائه مدرک", "price": "—" },
+    { "title": "دوره کاشت ناخن", "desc": "تکنیک‌های ژل، بیلدر و دیزاین", "price": "—" }
+  ],
+  "gallery": [
+    { "type": "image", "src": "https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?q=80&w=800" },
+    { "type": "image", "src": "https://images.unsplash.com/photo-1512203492609-8f774b47a3c2?q=80&w=800" },
+    { "type": "video", "src": "https://www.w3schools.com/html/mov_bbb.mp4" }
+  ],
+  "contact": {
+    "address": "تهران، ...",
+    "phone": "021-xxxxxxx",
+    "instagram": { "label": "@dibamehr.beauty", "url": "https://instagram.com" }
+  },
+  "form": {
+    "endpoint": ""
+  },
+  "footer":"© تمامی حقوق برای دیبا مهر محفوظ است. |powered by Copilot AI"}

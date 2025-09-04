@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>آموزشگاه و آرایشگاه زیبایی دیبا مهر | Diba Mehr Beauty</title>
+  <meta name="description" content="آموزشگاه و آرایشگاه زیبایی دیبا مهر | خدمات زیبایی، دوره‌های آموزشی، رزرو نوبت">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn/Vazirmatn-font-face.css" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <img id="brandLogo" alt="لوگوی دیبا مهر" />
+        <div>
+          <h1 id="brandNameFa">دیبا مهر</h1>
+          <small id="brandNameEn">Diba Mehr Beauty</small>
+        </div>
+      </div>
+      <nav>
+        <a href="#home">خانه</a>
+        <a href="#services">خدمات</a>
+        <a href="#courses">دوره‌ها</a>
+        <a href="#gallery">گالری</a>
+        <a href="#contact">تماس</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section id="home" class="hero">
+      <div class="container hero-inner">
+        <div class="hero-text">
+          <h2 id="heroTitle"></h2>
+          <p id="heroSubtitle"></p>
+          <div class="hero-ctas">
+            <a id="ctaReserve" class="btn primary" href="#contact">ثبت‌نام/رزرو</a>
+            <a id="ctaPay" class="btn outline" target="_blank" rel="noopener">پرداخت آنلاین</a>
+          </div>
+        </div>
+        <img id="heroImage" alt="دیبا مهر">
+      </div>
+    </section>
+
+    <section id="services" class="section">
+      <div class="container">
+        <h3>خدمات</h3>
+        <div id="servicesList" class="cards"></div>
+      </div>
+    </section>
+
+    <section id="courses" class="section alt">
+      <div class="container">
+        <h3>دوره‌های آموزشی</h3>
+        <div id="coursesList" class="cards"></div>
+      </div>
+    </section>
+
+    <section id="gallery" class="section">
+      <div class="container">
+        <h3>گالری</h3>
+        <div id="galleryGrid" class="gallery"></div>
+        <div class="note">برای آپلود واقعی عکس/ویدیو در فاز بعدی بک‌اند اضافه می‌شود. فعلاً فقط نمایش.</div>
+      </div>
+    </section>
+
+    <section id="contact" class="section alt">
+      <div class="container">
+        <h3>تماس و ثبت‌نام</h3>
+        <form id="contactForm" class="form" method="POST">
+          <div class="grid">
+            <label>نام و نام خانوادگی
+              <input name="name" required>
+            </label>
+            <label>شماره موبایل
+              <input name="phone" required pattern="^09\d{9}$" placeholder="0912xxxxxxx">
+            </label>
+          </div>
+          <label>انتخاب موضوع
+            <select name="topic">
+              <option value="reservation">رزرو نوبت</option>
+              <option value="course">ثبت‌نام دوره</option>
+              <option value="question">سؤال/مشاوره</option>
+            </select>
+          </label>
+          <label>پیام
+            <textarea name="message" rows="4" placeholder="توضیحات خود را بنویسید..."></textarea>
+          </label>
+          <button class="btn primary" type="submit">ارسال</button>
+          <div id="formStatus" class="status"></div>
+        </form>
+        <div class="contact-info">
+          <p><strong>آدرس:</strong> <span id="address"></span></p>
+          <p><strong>تلفن:</strong> <a id="phone" href=""></a></p>
+          <p><strong>اینستاگرام:</strong> <a id="instagram" target="_blank" rel="noopener"></a></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p id="footerText"></p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
